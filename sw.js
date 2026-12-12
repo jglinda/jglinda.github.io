@@ -1,4 +1,4 @@
-const V = 'dj-v1';
+const V = 'dj-v2';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'img/cover2.jpg', 'img/cover3.jpg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

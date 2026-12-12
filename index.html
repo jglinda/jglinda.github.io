@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="돈주머니">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
+<script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;window.dispatchEvent(new Event('dj-bip'))});</script>
+<script>(function(){var ua=navigator.userAgent;if(!/KAKAOTALK/i.test(ua))return;try{if(sessionStorage.getItem('dj-esc'))return;sessionStorage.setItem('dj-esc','1')}catch(e){}var m=/[?&#]k=(\d{8})/.exec(location.search+location.hash),k=m?m[1]:'';if(!k){try{k=JSON.parse(localStorage.getItem('dj-code')||'""')}catch(e){}}var q='?install=1'+(k?'&k='+k:''),u=location.origin+location.pathname+q;if(/Android/i.test(ua))location.href='intent://'+location.host+location.pathname+q+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end';else location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u)})();</script>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <title>jg X linda의 돈주머니</title>
@@ -35,7 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <body>
 
 <style>
-.cover{position:relative;height:clamp(250px,42vh,440px);overflow:hidden;background:#eef2f5;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.cover{position:relative;height:clamp(170px,25vh,320px);overflow:hidden;background:#eef2f5;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .half{position:relative;overflow:hidden;background:#1b2731}
 .half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 16s ease-out both;-webkit-user-drag:none;user-select:none}
 @keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
@@ -62,6 +64,34 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .who{margin-top:16px}
 .legend{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin-top:7px}
 .acts{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin-top:22px}
+.top2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.ring svg{display:block}
+.ring .rl{font:600 13px "Pretendard Variable",Pretendard,sans-serif;fill:var(--mute)}
+.ring .rv{font:700 26px "Inter Tight","Pretendard Variable",sans-serif;fill:var(--ink)}
+.ring .rv.r{fill:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.kpi{background:var(--bg);border-radius:14px;padding:10px 12px}
+.kpi span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi b{display:block;font:700 clamp(18px,5.2vw,24px)/1.25 "Inter Tight","Pretendard Variable",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi b.r{color:var(--red)}
+.hbud{grid-column:1/-1;background:var(--bg);border-radius:14px;padding:12px}
+.hbud label{display:block;font-size:15px;margin-bottom:8px}
+.hbud div{display:flex;gap:8px}
+.hbud input{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);padding:0 14px;font-size:16px}
+.hbud .btn{min-height:48px}
+.pace{margin:14px 0 0;background:var(--bg);border-radius:16px;padding:12px 12px 8px}
+.pace figcaption{font-size:15px;line-height:1.4}
+.pace figcaption b{font-weight:700}.pace figcaption b.r{color:var(--red)}
+#pace{display:block;width:100%;margin-top:6px}
+#pace text{font:600 13px "Inter Tight","Pretendard Variable",Pretendard,sans-serif}
+.pl{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:2px}
+.pl i{display:inline-block;width:18px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-right:5px}
+.pl i.p{border-top:2px dashed var(--mute)}.pl i.b{border-top:2px dashed var(--red)}.pl i.f{border-top:3px dotted var(--ink);opacity:.6}
+.instRow{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:10px 12px;border:0;border-radius:16px;background:var(--bg);text-align:left}
+.instRow img{width:44px;height:44px;border-radius:11px;flex:none}
+.instRow span{flex:1;display:flex;flex-direction:column}
+.instRow b{font-size:16px}.instRow small{font-size:13px;color:var(--mute)}
+.instRow em{font-style:normal;font-weight:700;padding:8px 14px;border-radius:20px;background:var(--ink);color:var(--onink);white-space:nowrap}
 </style>
 <div class="cover" id="cover">
   <div class="half"><img src="img/cover2.jpg" alt=""  decoding="async"></div>
@@ -71,15 +101,22 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <header class="hero">
   <div class="wrap">
     <div class="mon"><button id="prev" aria-label="이전 달">‹</button><b id="monLbl" class="num"></b><button id="next" aria-label="다음 달">›</button></div>
-    <p class="lbl" id="totLbl">이번 달 쓴 돈</p>
-    <p class="big" id="tot">0<small>원</small></p>
-    <p class="cmp" id="cmp"></p>
-    <div class="bud" id="bud"></div>
+    <div class="top2">
+      <div><p class="lbl" id="totLbl">이번 달 쓴 돈</p><p class="big" id="tot">0<small>원</small></p><p class="cmp" id="cmp"></p></div>
+      <div class="ring" id="ring"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <figure class="pace">
+      <figcaption id="paceT"></figcaption>
+      <svg id="pace" height="160" role="img" aria-label="이번 달 누적 지출과 예산 그래프"></svg>
+      <div class="pl" id="paceL"></div>
+    </figure>
     <div class="who">
       <div class="bar" id="whoBar"><i class="a" style="width:50%;background:var(--pa)"></i><i style="width:50%;background:var(--pb)"></i></div>
       <div class="legend" id="whoLeg"></div>
     </div>
     <div class="acts" id="acts"><button class="btn pri" id="addSms">카드 문자 붙여넣기</button><button class="btn" id="addMan">직접 입력</button></div>
+    <button class="instRow" id="instRow" hidden><img src="icons/icon-192.png" alt=""><span><b>핸드폰에 앱으로 설치하기</b><small id="instS"></small></span><em id="instGo">방법 보기</em></button>
   </div>
 </header>
 
@@ -224,10 +261,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs button{flex:1;max-width:200px;min-height:60px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute)}
 .tabs button[aria-current=page]{color:var(--ink)}
+.tabs .addT{color:var(--ink)}
+.tabs .addT svg{width:40px;height:40px;padding:9px;margin-top:-4px;border-radius:50%;background:var(--ink);stroke:var(--onink);stroke-width:2.6}
 .tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <nav class="tabs" aria-label="화면">
   <button data-v="list" aria-current="page"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>내역</button>
+  <button class="addT" id="addTab" aria-label="내역 넣기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>넣기</button>
   <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>통계</button>
   <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>설정</button>
 </nav>
@@ -323,6 +363,21 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
   </form>
   <div class="shFoot"><button type="button" class="btn" id="fDel" hidden>삭제</button><button type="button" class="btn pri" id="shSave">저장</button></div>
 </section>
+<style>
+.iov{position:fixed;inset:0;z-index:36;background:rgb(0 0 0/.45);display:flex;align-items:flex-end}
+.isheet{width:min(640px,100%);margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90dvh;overflow:auto}
+.isheet h2{margin:0 0 8px;font-size:21px}
+.iw{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:light-dark(#fde8e6,#3a1d1b);font-size:15px}
+.isheet ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.isheet li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;font-size:17px;line-height:1.5}
+.isheet li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--onink);display:grid;place-items:center;font-weight:700;font-size:15px}
+.isheet li em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+.isheet li svg{width:20px;height:20px;vertical-align:-4px}
+.iu{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.ib{display:grid;gap:8px;margin-top:14px}
+.ib .btn{width:100%}
+</style>
+<div class="iov" id="iov" hidden><div class="isheet" role="dialog" aria-modal="true" aria-labelledby="iT"><h2 id="iT"></h2><p class="iw" id="iW" hidden></p><ol id="iSteps"></ol><p class="iu" id="iU" hidden></p><div class="ib" id="iB"></div></div></div>
 <div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button id="toastBtn" hidden>되돌리기</button></div>
 
 <script>
@@ -492,6 +547,7 @@ const dim=ym=>{const [y,m]=ym.split('-').map(Number);return new Date(y,m,0).getD
 const won=n=>Math.round(n).toLocaleString('ko-KR');
 const krS=n=>{n=Math.round(Math.abs(n));if(n<10000)return n.toLocaleString('ko-KR')+'원';const a=Math.floor(n/10000),r=n%10000;return a.toLocaleString('ko-KR')+'만'+(r?' '+r.toLocaleString('ko-KR'):'')+'원';};
 const DOW='일월화수목금토';
+const krM=n=>{n=Math.round(Math.abs(n));if(n<10000)return n.toLocaleString('ko-KR')+'원';const m=n/10000;return (m>=100?Math.round(m).toLocaleString('ko-KR'):(Math.round(m*10)/10).toString())+'만원';};
 const fmtD=d=>{const [y,m,dd]=d.split('-').map(Number);const w=new Date(y,m-1,dd).getDay();return m+'월 '+dd+'일 '+DOW[w]+'요일';};
 const catOf=k=>CATS.find(c=>c[0]===k)||CATS[CATS.length-1];
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -500,7 +556,12 @@ const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.i
 const LS={get(k,d){try{const v=localStorage.getItem('dj-'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('dj-'+k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem('dj-'+k);}catch(e){}}};
 const API=(window.APP_CONFIG&&window.APP_CONFIG.api)||'';
 let CODE=LS.get('code','');
-{const m=/[#&]k=(\d{8})/.exec(location.hash);if(m){CODE=m[1];LS.set('code',CODE);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
+const WANT_INSTALL=/[?&]install=1/.test(location.search);
+{const m=/[?&#]k=(\d{8})/.exec(location.search+location.hash);if(m){CODE=m[1];LS.set('code',CODE);}
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ const want=location.pathname+(ios&&!sa&&CODE?'?k='+CODE:'');
+ if(location.pathname+location.search+location.hash!==want){try{history.replaceState(null,'',want);}catch(e){}}}
 const lsMe=LS.get('me',null);
 
 const S={view:'list',ym:curYm(),filter:'all',q:'',months:{},tx:new Map(),loadedYm:new Set(),cfg:{names:{a:'jg',b:'linda'},budget:0},learn:{},learnList:[],me:lsMe==='a'||lsMe==='b'?lsMe:null,uid:'',canWrite:true,cfgReady:true,err:'',last:0,outbox:LS.get('outbox',[]),mode:'sms',parsed:[],edit:null,form:null};
@@ -514,9 +575,15 @@ const txOf=ym=>S.months[ym]||[];
 const sum=a=>a.reduce((s,x)=>s+x.amt,0);
 
 /* ---------- hero ---------- */
+function ringSVG(pct,has){
+  const r=44,c=2*Math.PI*r,p=Math.max(0,Math.min(1,pct)),hot=pct>=.9;
+  return '<svg viewBox="0 0 112 112" width="112" height="112" aria-hidden="true"><circle cx="56" cy="56" r="'+r+'" fill="none" stroke="var(--bg)" stroke-width="12"/>'
+   +(has&&p>0?'<circle cx="56" cy="56" r="'+r+'" fill="none" stroke="'+(hot?'var(--red)':'var(--ink)')+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(c*p).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 56 56)"/>':'')
+   +'<text x="56" y="49" text-anchor="middle" class="rl">'+(has?'예산의':'예산')+'</text><text x="56" y="76" text-anchor="middle" class="rv'+(hot?' r':'')+'">'+(has?Math.round(pct*100)+'%':'—')+'</text></svg>';
+}
 function renderHero(){
   const [y,m]=S.ym.split('-').map(Number);
-  const isCur=S.ym===curYm();
+  const isCur=S.ym===curYm(),N=dim(S.ym),today=isCur?new Date().getDate():N;
   $('#monLbl').textContent=y+'년 '+m+'월';
   $('#next').disabled=S.ym>=curYm();$('#next').style.opacity=S.ym>=curYm()?.3:1;
   const tx=txOf(S.ym),tot=sum(tx);
@@ -528,22 +595,66 @@ function renderHero(){
     const day=new Date().getDate();
     const pSum=isCur?sum(pv.filter(x=>+x.d.slice(8)<=day)):sum(pv);
     const diff=tot-pSum;
-    const lead=isCur?'지난달 같은 날까지보다 ':'지난달보다 ';
+    const lead=isCur?'지난달 이맘때보다 ':'지난달보다 ';
     cmp=Math.abs(diff)<1000?lead+'<b>비슷하게</b> 썼어요':lead+'<b class="'+(diff>0?'up':'')+'">'+esc(krS(diff))+' '+(diff>0?'더':'덜')+'</b> 썼어요';
   }else if(!tx.length)cmp=S.months[S.ym]?'아직 기록이 없어요':'';
   $('#cmp').innerHTML=cmp;
-  const B=S.cfg.budget,bud=$('#bud');
+  const B=S.cfg.budget,pct=B?tot/B:0,rem=B-tot,left=isCur?N-today+1:0;
+  $('#ring').innerHTML=ringSVG(pct,B>0);
+  const kp=$('#kpis');
   if(B>0){
-    const pct=tot/B,rem=B-tot,over=rem<0;
-    const left=isCur?dim(S.ym)-new Date().getDate()+1:0;
-    bud.innerHTML='<div class="bar"><i style="width:'+Math.min(100,Math.max(0,pct*100)).toFixed(1)+'%;background:'+(over||pct>=.9?'var(--red)':'var(--ink)')+'"></i></div><div class="meta"><span>예산 '+esc(krS(B))+'의 <b class="num'+(over?' r':'')+'">'+Math.round(pct*100)+'%</b></span><span>'+(over?'<b class="r">'+esc(krS(-rem))+' 넘었어요</b>':'남은 돈 <b>'+esc(krS(rem))+'</b>'+(isCur&&left>0?' · 하루 <b>'+esc(krS(rem/left))+'</b>':''))+'</span></div>';
-  }else bud.innerHTML='<button class="setBud" id="goBud">한 달 예산 정하기</button>';
+    const daily=isCur?(rem>0&&left>0?krM(rem/left):'0원'):krM(tot/N);
+    kp.innerHTML='<div class="kpi"><span>한 달 예산</span><b class="num">'+esc(krM(B))+'</b></div>'
+     +'<div class="kpi"><span>'+(rem<0?'예산 넘음':'남은 돈')+'</span><b class="num'+(rem<0?' r':'')+'">'+esc(krM(rem))+'</b></div>'
+     +'<div class="kpi"><span>'+(isCur?'하루 쓸 돈':'하루 평균')+'</span><b class="num'+(isCur&&rem<=0?' r':'')+'">'+esc(daily)+'</b></div>';
+  }else if(!$('#hBud')){
+    kp.innerHTML='<form class="hbud" id="hBudF"><label for="hBud">한 달 예산을 정하면 남은 돈과 하루에 쓸 수 있는 돈을 그래프로 보여줘요.</label><div><input id="hBud" inputmode="numeric" placeholder="예: 2,500,000" autocomplete="off"><button class="btn pri">저장</button></div></form>';
+  }
+  drawPace();
   const a=Math.max(0,sum(tx.filter(x=>x.who==='a'))),b=Math.max(0,sum(tx.filter(x=>x.who==='b')));
   const t2=a+b;
   $('#whoBar').innerHTML=t2?'<i style="width:'+(a/t2*100).toFixed(1)+'%;background:var(--pa)"></i><i style="width:'+(b/t2*100).toFixed(1)+'%;background:var(--pb)"></i>':'';
   $('#whoLeg').innerHTML=['a','b'].map(k=>'<span><i class="dot '+k+'"></i>'+esc(S.cfg.names[k])+' <b class="num">'+esc(krS(k==='a'?a:b))+'</b></span>').join('');
   $('#acts').hidden=!S.canWrite;
+  if(typeof renderInst==='function')renderInst();
 }
+function drawPace(){
+  const svg=$('#pace');if(!svg)return;
+  const W=Math.max(240,Math.round(svg.getBoundingClientRect().width)||320),H=160,L=8,R=10,T=20,Bm=24;
+  const N=dim(S.ym),isCur=S.ym===curYm(),today=isCur?new Date().getDate():N;
+  const daily=Array(N).fill(0);for(const x of txOf(S.ym)){const d=+x.d.slice(8);if(d>=1&&d<=N)daily[d-1]+=x.amt;}
+  const cum=[];let s0=0;for(const v of daily){s0+=v;cum.push(Math.max(0,s0));}
+  const B=S.cfg.budget,tot=cum[today-1]||0;
+  const proj=isCur&&today<N&&tot>0?tot/today*N:null;
+  const maxY=Math.max(B,proj||0,tot,1)*1.12;
+  const X=d=>L+(d/N)*(W-L-R),Y=v=>T+(1-v/maxY)*(H-T-Bm),f=n=>n.toFixed(1);
+  let line='M'+f(X(0))+' '+f(Y(0));for(let d=1;d<=today;d++)line+=' L'+f(X(d))+' '+f(Y(cum[d-1]));
+  let h='<line x1="'+L+'" y1="'+f(Y(0))+'" x2="'+(W-R)+'" y2="'+f(Y(0))+'" stroke="var(--line)" stroke-width="1.5"/>';
+  if(B){
+    h+='<line x1="'+f(X(0))+'" y1="'+f(Y(0))+'" x2="'+f(X(N))+'" y2="'+f(Y(B))+'" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 5"/>';
+    h+='<line x1="'+L+'" y1="'+f(Y(B))+'" x2="'+(W-R)+'" y2="'+f(Y(B))+'" stroke="var(--red)" stroke-width="2" stroke-dasharray="2 4"/>';
+    h+='<text x="'+L+'" y="'+f(Y(B)-6)+'" fill="var(--red)">예산 '+esc(krM(B))+'</text>';
+  }
+  h+='<path d="'+line+' L'+f(X(today))+' '+f(Y(0))+' Z" fill="var(--ink)" fill-opacity=".1"/>';
+  h+='<path d="'+line+'" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(proj)h+='<line x1="'+f(X(today))+'" y1="'+f(Y(tot))+'" x2="'+f(X(N))+'" y2="'+f(Y(proj))+'" stroke="'+(B&&proj>B?'var(--red)':'var(--ink)')+'" stroke-opacity=".55" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>';
+  const cx=X(today),cy=Y(tot);
+  h+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/>';
+  const anc=cx>W*.72?'end':cx<W*.28?'start':'middle',ly=cy-12<T+2?cy+22:cy-12;
+  h+='<text x="'+f(cx)+'" y="'+f(ly)+'" text-anchor="'+anc+'" fill="var(--ink)" font-weight="700">'+esc(krM(tot))+'</text>';
+  h+='<text x="'+L+'" y="'+(H-6)+'" fill="var(--mute)">1일</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" fill="var(--mute)">'+N+'일</text>';
+  if(isCur&&today>3&&today<N-3)h+='<text x="'+f(cx)+'" y="'+(H-6)+'" text-anchor="middle" fill="var(--mute)">오늘</text>';
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);svg.innerHTML=h;
+  let cap;
+  if(!tot)cap=isCur?'아직 쓴 돈이 없어요. 쓰는 만큼 아래 선이 올라가요.':'이 달에는 기록이 없어요.';
+  else if(proj){
+    const d=B?B-proj:0;
+    cap='이대로 쓰면 월말에 약 <b>'+esc(krM(proj))+'</b>'+(B?(Math.abs(d)<10000?' · 예산과 <b>거의 같아요</b>':' · 예산보다 <b class="'+(d<0?'r':'')+'">'+esc(krM(d))+' '+(d<0?'많아요':'적어요')+'</b>'):'');
+  }else cap=B?'예산의 <b class="'+(tot>B?'r':'')+'">'+Math.round(tot/B*100)+'%</b>를 썼어요':'이 달에 <b>'+esc(krS(tot))+'</b> 썼어요';
+  $('#paceT').innerHTML=cap;
+  $('#paceL').innerHTML='<span><i></i>쓴 돈(누적)</span>'+(proj?'<span><i class="f"></i>이대로면</span>':'')+(B?'<span><i class="p"></i>예산 맞춘 속도</span><span><i class="b"></i>예산</span>':'');
+}
+const paceRO=new ResizeObserver(()=>drawPace());paceRO.observe($('#pace'));
 
 /* ---------- notice ---------- */
 function renderNotice(){
@@ -551,7 +662,6 @@ function renderNotice(){
   if(!API)n.push('<div class="note red"><b>아직 구글 시트와 연결되지 않았어요</b>연결 주소를 넣으면 두 사람 폰에 함께 저장돼요.</div>');
   if(S.err==='net')n.push('<div class="note"><b>인터넷 연결이 불안정해요</b>'+(S.outbox.length?'넣은 내역 '+S.outbox.length+'건은 이 폰에 보관했다가 연결되면 저절로 올라가요.':'연결되면 저절로 맞춰져요.')+'</div>');
   else if(S.outbox.length)n.push('<div class="note"><b>올리는 중 '+S.outbox.length+'건</b>잠시 뒤 저절로 올라가요.</div>');
-  if(showInstallTip())n.push('<div class="note"><div class="inst"><img src="icons/icon-192.png" alt=""><span><b>폰에 앱으로 설치하기</b>'+installHow()+'</span><button class="x2" id="instX" aria-label="닫기">×</button></div>'+(deferredPrompt?'<button class="btn pri" style="width:100%;margin-top:10px" id="instBtn">홈 화면에 설치</button>':'')+'</div>');
   if(!S.me&&CODE)n.push('<div class="note"><b>이 폰은 누구 거예요?</b>고르면 붙여넣은 내역이 자동으로 그 사람 이름으로 들어가요.<div class="seg" data-me>'+['a','b'].map(k=>'<button data-me="'+k+'">'+esc(S.cfg.names[k])+'</button>').join('')+'</div></div>');
   $('#notice').innerHTML=n.join('');
 }
@@ -613,7 +723,7 @@ function renderSet(){
   for(const id of ['#sNa','#sNb','#sBud'])$(id).disabled=ro;
   $('#sMe').innerHTML=['a','b'].map(k=>'<button data-me="'+k+'" aria-pressed="'+(S.me===k)+'">'+esc(S.cfg.names[k])+'</button>').join('');
   $('#sLearn').innerHTML=S.learnList.length?S.learnList.map(r=>'<div class="lr"><span>'+esc(r.k)+' → <b>'+esc(catOf(r.c)[1])+'</b></span><button data-unlearn="'+esc(r.k)+'">지우기</button></div>').join(''):'<p class="help">아직 기억한 가게가 없어요.</p>';
-  $('#instBox').innerHTML=isStandalone()?'<p>지금 앱으로 쓰고 있어요.</p>':'<p>'+installHow()+'</p>'+(deferredPrompt?'<button class="btn pri" id="instBtn2">홈 화면에 설치</button>':'');
+  $('#instBox').innerHTML=isStandalone()?'<p>지금 앱으로 쓰고 있어요.</p>':'<button class="btn pri" id="instOpen2">핸드폰에 설치하기</button>';
   const t=S.last?new Date(S.last):null;
   $('#syncInfo').textContent=(t?'마지막으로 맞춘 시각 '+pad(t.getHours())+':'+pad(t.getMinutes()):'아직 맞추지 않았어요')+(S.outbox.length?' · 올리는 중 '+S.outbox.length+'건':'');
 }
@@ -722,23 +832,84 @@ function logout(bad){
   showGate(bad?'가족 코드가 바뀌었거나 맞지 않아요. 다시 넣어 주세요.':'');
 }
 
-/* ---------- 설치 ---------- */
-let deferredPrompt=null;
-const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function installHow(){
-  if(deferredPrompt)return '버튼 한 번이면 홈 화면에 ‘돈주머니’ 아이콘이 생겨요.';
-  if(isIOS())return '사파리 아래쪽 공유 버튼(네모에 위 화살표)을 누르고 ‘홈 화면에 추가’를 고르세요. 처음 열 때 가족 코드를 한 번 넣어요.';
-  return '크롬 오른쪽 위 ⋮ 메뉴에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 고르세요.';
+/* ---------- 설치 (교육게임 앱과 같은 방식) ---------- */
+const UA=navigator.userAgent;
+const isIOS=()=>/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAnd=/Android/i.test(UA),isKakao=/KAKAOTALK/i.test(UA),iosOther=isIOS()&&/CriOS|FxiOS|EdgiOS|OPiOS/i.test(UA);
+const inapp=isKakao||/NAVER\(inapp|NAVER\/|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|BAND\/|everytimeApp|; wv\)/i.test(UA);
+const isMobile=isIOS()||isAnd||/Mobile/i.test(UA)||matchMedia('(pointer:coarse)').matches;
+const isStandalone=()=>['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true;
+let deferredPrompt=window.__bip||null,instDone=false,autoDone=false;
+const ico=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+const SHARE=ico('<path d="M12 15V3M8 7l4-4 4 4M6 10H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1"/>'),PLUS=ico('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>');
+function renderInst(){
+  const row=$('#instRow');if(!row)return;
+  const ok=!instDone&&!isStandalone()&&(isMobile||!!deferredPrompt)&&!!CODE;
+  row.hidden=!ok;if(!ok)return;
+  $('#instS').textContent=deferredPrompt?'탭 한 번이면 설치돼요':inapp?'먼저 '+(isIOS()?'Safari로':'Chrome으로')+' 열어요':isIOS()?'홈 화면에 추가 · 3단계':'홈 화면에 돈주머니 아이콘을 만들어요';
+  $('#instGo').textContent=deferredPrompt?'설치':'방법 보기';
 }
-const showInstallTip=()=>CODE&&!isStandalone()&&!LS.get('instX',false);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;render();});
-addEventListener('appinstalled',()=>{deferredPrompt=null;LS.set('instX',true);render();toast('홈 화면에 설치했어요');});
-async function doInstall(){if(!deferredPrompt)return;deferredPrompt.prompt();try{await deferredPrompt.userChoice;}catch(e){}deferredPrompt=null;render();}
-document.addEventListener('click',e=>{
-  if(e.target.closest('#instBtn,#instBtn2'))doInstall();
-  if(e.target.closest('#instX')){LS.set('instX',true);renderNotice();}
-});
+function sheetI(title,warn,list,btns){
+  $('#iT').textContent=title;const w=$('#iW');w.hidden=!warn;w.textContent=warn||'';
+  $('#iSteps').innerHTML=list.map(x=>'<li><span>'+x+'</span></li>').join('');$('#iU').hidden=true;
+  $('#iB').innerHTML=btns;$('#iov').hidden=false;
+}
+function closeI(){$('#iov').hidden=true;}
+function stepsI(){
+  if(inapp)return isIOS()
+    ?['화면 모서리의 <b>⋯</b> 또는 <b>공유</b> '+SHARE+' 버튼을 눌러요','<b>Safari로 열기</b>를 눌러요','Safari에서 <b>핸드폰에 앱으로 설치하기</b>를 다시 눌러 주세요']
+    :['아래 <b>Chrome에서 열기</b>를 눌러요','Chrome에서 설치 창이 뜨면 <b>설치</b>를 누르면 끝!<em>안 열리면 오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b> → <b>Chrome</b></em>'];
+  if(isIOS())return[
+    (iosOther?'주소창 옆 <b>공유</b> 버튼 '+SHARE+' 을 눌러요':'Safari 아래쪽 <b>공유</b> 버튼 '+SHARE+' 을 눌러요')+'<em>안 보이면 <b>⋯</b> 메뉴 안에 있어요.</em>',
+    '목록을 위로 올려 <b>홈 화면에 추가</b> '+PLUS+' 를 눌러요','오른쪽 위 <b>추가</b>를 누르면 끝!<em>아이콘으로 처음 열 때 가족 코드 8자리를 한 번 넣어요.</em>'];
+  return['브라우저 오른쪽 위 <b>⋮</b> 메뉴(삼성 인터넷은 아래쪽 <b>≡</b>)를 눌러요','<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요','<b>설치</b>·<b>추가</b>를 누르면 홈 화면에 돈주머니 아이콘이 생겨요'];
+}
+function openGuide(){
+  if(deferredPrompt){sheetI('핸드폰에 설치할까요?','',['아래 <b>설치하기</b>를 눌러요','뜨는 창에서 <b>설치</b>를 누르면 끝! 홈 화면에 <b>돈주머니</b> 아이콘이 생겨요'],'<button type="button" class="btn pri" data-ia="install">설치하기</button><button type="button" class="btn" data-ia="close">나중에</button>');return;}
+  const warn=inapp?(isKakao?'카카오톡':'앱')+' 안의 화면에서는 설치할 수 없어요. '+(isIOS()?'Safari로':'Chrome으로')+' 열어 주세요.':'';
+  const btns=inapp&&isAnd?'<button type="button" class="btn pri" data-ia="chrome">Chrome에서 열기</button><button type="button" class="btn" data-ia="copy">링크 복사</button><button type="button" class="btn" data-ia="close">닫기</button>'
+    :isKakao?'<button type="button" class="btn pri" data-ia="ext">Safari로 열기</button><button type="button" class="btn" data-ia="copy">링크 복사</button><button type="button" class="btn" data-ia="close">닫기</button>'
+    :inapp?'<button type="button" class="btn pri" data-ia="copy">링크 복사</button><button type="button" class="btn" data-ia="close">닫기</button>'
+    :isAnd?'<button type="button" class="btn pri" data-ia="close">확인</button><button type="button" class="btn" data-ia="chrome">Chrome에서 열기</button>'
+    :'<button type="button" class="btn pri" data-ia="close">확인</button>';
+  sheetI(inapp?'먼저 '+(isIOS()?'Safari로':'Chrome으로')+' 열어 주세요':'홈 화면에 돈주머니 아이콘 만들기',warn,stepsI(),btns);
+}
+async function installNow(){
+  const e=deferredPrompt;if(!e){openGuide();return;}
+  deferredPrompt=null;window.__bip=null;closeI();
+  try{await e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted'){instOk();return;}}catch(_){}
+  renderInst();
+}
+function instOk(){instDone=true;closeI();renderInst();toast('설치됐어요. 홈 화면의 돈주머니 아이콘으로 열어 보세요');}
+const instUrl=()=>{const u=new URL(location.origin+location.pathname);u.searchParams.set('install','1');if(CODE)u.searchParams.set('k',CODE);return u;};
+function openChrome(){const u=instUrl();location.href='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u.href)+';end';}
+function openExt(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(instUrl().href);}
+async function copyI(){
+  const url=location.origin+location.pathname+(CODE?'?k='+CODE:'');let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true;}catch(_){}
+  if(!ok){const t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-999px;top:0;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy');}catch(_){}t.remove();}
+  const u=$('#iU');u.hidden=false;u.textContent=ok?'주소를 복사했어요. '+(isIOS()?'Safari':'Chrome')+' 주소창에 붙여넣어 주세요.':url;
+}
+function autoOffer(force){
+  if(!isMobile||isStandalone()||instDone||!CODE)return;
+  if(LS.get('instSeen',false)&&!force)return;
+  const t0=Date.now();
+  const tick=()=>{
+    if(autoDone||instDone||isStandalone())return;
+    if(!$('#iov').hidden||!$('#sheet').hidden||!$('#gate').hidden){setTimeout(tick,700);return;}
+    if(deferredPrompt||isIOS()||inapp||Date.now()-t0>6000){autoDone=true;LS.set('instSeen',true);openGuide();return;}
+    setTimeout(tick,500);
+  };
+  setTimeout(tick,1200);
+}
+$('#instRow').addEventListener('click',()=>{if(deferredPrompt)installNow();else openGuide();});
+$('#iov').addEventListener('click',e=>{if(e.target.id==='iov'){closeI();return;}const b=e.target.closest('[data-ia]');if(!b)return;const a=b.dataset.ia;
+  if(a==='close')closeI();else if(a==='install')installNow();else if(a==='chrome')openChrome();else if(a==='ext')openExt();else if(a==='copy')copyI();});
+document.addEventListener('click',e=>{if(e.target.closest('#instOpen2')){if(deferredPrompt)installNow();else openGuide();}});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;renderInst();});
+addEventListener('dj-bip',()=>{deferredPrompt=window.__bip||deferredPrompt;renderInst();});
+addEventListener('appinstalled',()=>{deferredPrompt=null;instOk();});
+try{matchMedia('(display-mode: standalone)').addEventListener('change',renderInst);}catch(_){}
 
 /* ---------- 가족 코드 ---------- */
 function showGate(msg){$('#gate').hidden=false;$('#gateErr').textContent=msg||'';document.body.style.overflow='hidden';setTimeout(()=>$('#gateIn').focus(),100);}
@@ -752,7 +923,7 @@ $('#gateForm').addEventListener('submit',async e=>{
   const keep=CODE;CODE=v;
   try{
     const r=await api({a:'ping'});
-    if(r&&r.ok){LS.set('code',v);$('#gate').hidden=true;document.body.style.overflow='';$('#gateIn').value='';render();sync();}
+    if(r&&r.ok){LS.set('code',v);$('#gate').hidden=true;document.body.style.overflow='';$('#gateIn').value='';render();sync();autoOffer(false);}
     else{CODE=keep;$('#gateErr').textContent='코드가 맞지 않아요. 다시 확인해 주세요.';}
   }catch(er){CODE=keep;$('#gateErr').textContent='인터넷 연결을 확인해 주세요.';}
   finally{$('#gateBtn').disabled=false;}
@@ -882,6 +1053,7 @@ async function save(){
 
 /* ---------- events ---------- */
 document.querySelector('.tabs').addEventListener('click',e=>{
+  if(e.target.closest('#addTab')){openSheet('sms');return;}
   const b=e.target.closest('button[data-v]');if(!b)return;
   S.view=b.dataset.v;
   for(const x of document.querySelectorAll('.tabs button')){if(x===b)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');}
@@ -893,7 +1065,8 @@ $('#prev').addEventListener('click',()=>{S.ym=addM(S.ym,-1);syncSubs();render();
 $('#next').addEventListener('click',()=>{if(S.ym<curYm()){S.ym=addM(S.ym,1);syncSubs();render();}});
 $('#addSms').addEventListener('click',()=>openSheet('sms'));
 $('#addMan').addEventListener('click',()=>openSheet('man'));
-$('#bud').addEventListener('click',e=>{if(e.target.closest('#goBud')){goView('set');setTimeout(()=>$('#sBud').focus(),50);}});
+$('#kpis').addEventListener('submit',e=>{e.preventDefault();const v=toNum(($('#hBud').value||'').replace(/[^\d]/g,''));if(!v){$('#hBud').focus();return;}$('#hBud').blur();$('#kpis').innerHTML='';saveCfg({budget:v});toast('예산을 저장했어요');});
+$('#kpis').addEventListener('input',e=>{if(e.target.id!=='hBud')return;const v=toNum(e.target.value.replace(/[^\d]/g,''));e.target.value=v?won(v):'';});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-me]');if(b&&b.dataset.me)chooseMe(b.dataset.me);});
 $('#fChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;S.filter=b.dataset.f;renderList();});
 let qT=0;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{S.q=e.target.value;renderList();},150);});
@@ -963,7 +1136,7 @@ $('#logout').addEventListener('click',()=>{if(S.outbox.length){toast('아직 올
 
 /* ---------- boot ---------- */
 loadCache();rebuild();render();
-if(!CODE)showGate();else sync();
+if(!CODE)showGate();else{sync();autoOffer(WANT_INSTALL);}
 setInterval(()=>{if(!document.hidden&&CODE)sync();},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CODE)sync();});
 addEventListener('online',()=>{if(CODE)sync();});
